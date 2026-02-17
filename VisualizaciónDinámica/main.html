@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+        Introduce tu nombre completo:
+        <input type="text" id="name"><br>
+        Introduce tu edad:
+        <input type="text" id="age"><br>
+        <button onclick="mostrarDatos()">Mostrar Datos</button>
+        <button onclick="borrarDatos()">Borrar</button>
+        <div id="resultado"></div>
+     
+     <script>
+        function mostrarDatos(){
+            var nombre = document.getElementById('name').value;
+            var edad = document.getElementById('age').value;
+            
+            if(nombre === '' || edad === ''){
+                document.getElementById('resultado').innerHTML = 'Por favor, completa todos los campos';
+                return;
+            }
+            
+            document.getElementById('resultado').innerHTML = 'Nombre: ' + nombre + '<br>Edad: ' + edad;
+        }
+        
+        function borrarDatos(){
+            document.getElementById('resultado').innerHTML = '';
+            document.getElementById('name').value = '';
+            document.getElementById('age').value = '';
+        }
+    </script>
+    
+</body>
+</html>
